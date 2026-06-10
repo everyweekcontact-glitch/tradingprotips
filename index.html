@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Trading ProTips — Global Trade Partner</title>
+   <link rel="icon" type="image/x-icon" href="protips-logo.png">
+<style>
+:root{
+  --primary:#1d3c63; --primary-900:#142840; --paper:#fff; --ink:#0f2136;
+  --muted:#e8eef6; --accent:#f4b41a; --shadow:0 12px 30px rgba(0,0,0,.20);
+  --r:16px;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(#1d3c63,#142840);color:#fff;overflow-x:hidden;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:auto;padding:0 1.2rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:999;background:rgba(20,40,64,.92);backdrop-filter:saturate(160%) blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.brand{display:flex;gap:.8rem;align-items:center}
+.brand img{height:46px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3))}
+.brand b{letter-spacing:.08em}
+nav ul{list-style:none;display:flex;gap:1.1rem;margin:0;padding:0}
+nav a{font-weight:700;opacity:.95;border-bottom:2px solid transparent;padding:.4rem 0}
+nav a:hover{border-color:var(--accent)}
+.controls{display:flex;gap:.6rem;align-items:center}
+select#lang{appearance:none;background:#fff;color:#0f2136;border:none;border-radius:999px;padding:.45rem .9rem;font-weight:800;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#0f2136;padding:.7rem 1rem;border-radius:12px;font-weight:900;box-shadow:var(--shadow)}
+.btn.secondary{background:transparent;border:2px solid #fff;color:#fff}
+@media (max-width:980px){nav ul{display:none}}
+
+/* Hero */
+.hero{
+  min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(29,60,99,.55),rgba(20,40,64,.85)),
+    url("https://images.unsplash.com/photo-1712578584308-34b943178205?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+}
+.hero .content{max-width:960px;padding:5rem 1rem}
+.kicker{font-weight:900;letter-spacing:.18em;color:var(--accent)}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);margin:.6rem 0 1rem 0}
+.hero p{opacity:.95;font-size:1.15rem}
+.actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+
+/* Sections / grids */
+section{padding:4.5rem 0}
+.section-title{font-size:2.15rem;color:var(--accent);text-align:center;margin:0 0 .75rem}
+.lead{text-align:center;max-width:900px;margin:0 auto 2rem auto;opacity:.95}
+.grid{display:grid;gap:1.1rem}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.grid-3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);padding:1.1rem;border-radius:var(--r);box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-6px)}
+.card h3{margin-top:.2rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.08em;padding:.25rem .5rem;border-radius:999px;background:rgba(244,180,26,.18);border:1px dashed #ffd772}
+
+/* Services: reveal inside card */
+.card.service{cursor:pointer;position:relative}
+.card.service .more{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.card.service.open .more{max-height:320px}
+.card.service .chip{position:absolute;right:.8rem;top:.8rem;background:#fff;color:#0f2136;border-radius:999px;font-size:.75rem;font-weight:900;padding:.15rem .55rem}
+
+/* Modal */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;padding:1rem}
+#modal.open{display:grid}
+.modal-card{max-width:780px;width:100%;background:#0f2136;border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:var(--shadow);padding:1.2rem}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-close{background:#fff;color:#0f2136;border:none;border-radius:8px;padding:.35rem .6rem;font-weight:900;cursor:pointer}
+
+/* Gallery */
+.gallery{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+.gallery img{height:260px;object-fit:cover;border-radius:14px;transition:transform .5s}
+.gallery a:hover img{transform:scale(1.06)}
+@media (max-width:960px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}.gallery img{height:210px}}
+
+/* Timeline */
+.timeline{position:relative;max-width:1000px;margin:2rem auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:rgba(255,255,255,.2)}
+.milestone{position:relative;width:48%;padding:1rem;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);margin:1rem 0}
+.milestone.left{left:0}.milestone.right{left:52%}
+.milestone .dot{position:absolute;top:1.2rem;width:14px;height:14px;border-radius:999px;background:var(--accent);border:2px solid #fff}
+.milestone.left .dot{right:-32px}.milestone.right .dot{left:-32px}
+@media (max-width:900px){.timeline::before{left:10px}.milestone{width:auto;left:0;margin-left:2rem}.milestone .dot{left:-32px}}
+
+/* FAQ / table / form / footer */
+details{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1rem;margin:.7rem 0}
+summary{cursor:pointer;font-weight:900}
+.table{width:100%;border-collapse:collapse;border:1px solid rgba(255,255,255,.15);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06)}
+.table th,.table td{padding:.8rem;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+form{max-width:740px;margin:1rem auto;display:grid;gap:.9rem}
+input,textarea,select{border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#fff;color:#0f2136;padding:.9rem}
+button[type=submit]{background:var(--accent);color:#0f2136;padding:1rem 1.2rem;border:none;border-radius:12px;font-weight:900}
+footer{background:#0b1524;padding:2.2rem 0;margin-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+.footer-grid{display:grid;gap:1.2rem;grid-template-columns:2fr 1fr 1fr 1fr}
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+.copy{margin-top:1rem;opacity:.8;font-size:.92rem}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.pulse{animation:pulse 2.5s infinite}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      <img src="protips-logo.png" alt="Trading ProTips" />
+      <b>TRADING PROTIPS</b>
+    </div>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#process" data-i18n="nav.process">Process</a></li>
+        <li><a href="#industries" data-i18n="nav.industries">Industries</a></li>
+        <li><a href="#cases" data-i18n="nav.cases">Case Studies</a></li>
+        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="controls">
+      <!-- ✅ REAL language selector -->
+      <label for="lang" class="sr-only" style="position:absolute;left:-9999px">Language</label>
+      <select id="lang" title="Language">
+        <option value="en">EN • English</option>
+        <option value="es">ES • Español</option>
+      </select>
+      <a class="btn secondary" href="#contact" data-i18n="nav.cta">Talk to us</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="content">
+    <div class="kicker" data-i18n="hero.kicker">END-TO-END TRADE PARTNER</div>
+    <h1 data-i18n="hero.title">From purchase order to last-mile delivery — without surprises.</h1>
+    <p data-i18n="hero.text">We orchestrate imports, exports, customs, compliance and logistics so you can focus on selling.</p>
+    <div class="actions">
+      <a class="btn pulse" href="#services" data-i18n="hero.btn1">Explore our services</a>
+      <a class="btn" href="#cases" data-i18n="hero.btn2">See customer results</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title" data-i18n="about.title">Why Trading ProTips</h2>
+    <p class="lead" data-i18n="about.lead">International trade should be predictable: clear steps, transparent pricing and proactive communication.</p>
+    <div class="grid grid-4">
+      <div class="card reveal"><span class="badge" data-i18n="about.b1">COMPLIANCE</span><h3 data-i18n="about.h1">Compliance by design</h3><p data-i18n="about.p1">HS codes, certificates, labeling and sanctions checks built into the flow to prevent delays.</p></div>
+      <div class="card reveal"><span class="badge" data-i18n="about.b2">NETWORK</span><h3 data-i18n="about.h2">Vetted suppliers</h3><p data-i18n="about.p2">Audited factories, sampling, pre-shipment inspections and production tracking.</p></div>
+      <div class="card reveal"><span class="badge" data-i18n="about.b3">DATA</span><h3 data-i18n="about.h3">Cost & ETA visibility</h3><p data-i18n="about.p3">Landed-cost models and live ETAs so finance and ops plan confidently.</p></div>
+      <div class="card reveal"><span class="badge" data-i18n="about.b4">SERVICE</span><h3 data-i18n="about.h4">One team, many time zones</h3><p data-i18n="about.p4">Local coordinators in origin and destination, a single contact and shared dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title" data-i18n="services.title">Services</h2>
+    <p class="lead" data-i18n="services.lead">Start with sourcing or bring your own supplier — we handle customs and freight.</p>
+
+    <div class="grid grid-4">
+      <!-- ✅ Clickable service cards that reveal content + modal -->
+      <div class="card service reveal" data-modal="sourcing">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.sourcing">Supplier Sourcing & Vetting</h3>
+        <p data-i18n="services.sourcingp">Short-list, RFQ, audits and negotiation to secure reliable partners.</p>
+        <div class="more">
+          <ul>
+            <li data-i18n="services.s1">Factory audits & capacity checks</li>
+            <li data-i18n="services.s2">Sample plan & quality gates</li>
+            <li data-i18n="services.s3">NDA/MSA alignment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card service reveal" data-modal="imports">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.imports">Import Management</h3>
+        <p data-i18n="services.importsp">POs, production follow-up, inspections and booking with carriers.</p>
+        <div class="more"><ul><li data-i18n="services.i1">Packaging supervision</li><li data-i18n="services.i2">ASN & milestone alerts</li><li data-i18n="services.i3">3PL coordination</li></ul></div>
+      </div>
+
+      <div class="card service reveal" data-modal="customs">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.customs">Customs & Brokerage</h3>
+        <p data-i18n="services.customsp">HS, valuation, special regimes and interface with customs.</p>
+        <div class="more"><ul><li data-i18n="services.c1">Advance rulings</li><li data-i18n="services.c2">Certificates & permits</li><li data-i18n="services.c3">Duties & taxes simulation</li></ul></div>
+      </div>
+
+      <div class="card service reveal" data-modal="logistics">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.logistics">Ocean, Air & Courier Logistics</h3>
+        <p data-i18n="services.logisticsp">FCL/LCL, air freight, last-mile and courier for samples.</p>
+        <div class="more"><ul><li data-i18n="services.l1">Transit-cost trade-offs</li><li data-i18n="services.l2">Demurrage/detention mitigation</li><li data-i18n="services.l3">Carrier selection</li></ul></div>
+      </div>
+
+      <div class="card service reveal" data-modal="sales">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.sales">International Buying & Selling</h3>
+        <p data-i18n="services.salesp">Safe payment terms, FX/tax handling and claims management.</p>
+        <div class="more"><ul><li data-i18n="services.b1">LCs / Escrow</li><li data-i18n="services.b2">Against-docs flows</li><li data-i18n="services.b3">Claims & credit notes</li></ul></div>
+      </div>
+
+      <div class="card service reveal" data-modal="compliance">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.compliance">Trade Compliance & Certifications</h3>
+        <p data-i18n="services.compliancep">Product safety, labeling, permits and sanctions screening.</p>
+        <div class="more"><ul><li data-i18n="services.t1">Test reports & labeling</li><li data-i18n="services.t2">Dual-use screening</li><li data-i18n="services.t3">ESG documentation</li></ul></div>
+      </div>
+
+      <div class="card service reveal" data-modal="consulting">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.consulting">Costing & Market Entry</h3>
+        <p data-i18n="services.consultingp">Landed-cost calculators, market sizing and channel strategy.</p>
+        <div class="more"><ul><li data-i18n="services.m1">Price corridor design</li><li data-i18n="services.m2">Go-to-market roadmap</li><li data-i18n="services.m3">Profitability modeling</li></ul></div>
+      </div>
+
+      <div class="card service reveal" data-modal="training">
+        <span class="chip" data-i18n="services.learn">Learn</span>
+        <h3 data-i18n="services.training">In-house Training</h3>
+        <p data-i18n="services.trainingp">Incoterms, packing, export costing and claims handling.</p>
+        <div class="more"><ul><li data-i18n="services.tr1">Workshops</li><li data-i18n="services.tr2">Team certifications</li><li data-i18n="services.tr3">SOP templates</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <h2 class="section-title" data-i18n="process.title">How We Work</h2>
+    <p class="lead" data-i18n="process.lead">Milestones with owners, SLAs and exit criteria.</p>
+    <div class="timeline">
+      <div class="milestone left reveal"><span class="dot"></span><h3 data-i18n="process.m1">1) Discovery & Feasibility</h3><p data-i18n="process.m1p">Scope, regulations and Incoterm choice. Surface risks early.</p></div>
+      <div class="milestone right reveal"><span class="dot"></span><h3 data-i18n="process.m2">2) Sourcing & Qualification</h3><p data-i18n="process.m2p">Short-list vendors, sample, test, negotiate and contract.</p></div>
+      <div class="milestone left reveal"><span class="dot"></span><h3 data-i18n="process.m3">3) Ordering & Tracking</h3><p data-i18n="process.m3p">POs, gates, inspections and packaging compliance.</p></div>
+      <div class="milestone right reveal"><span class="dot"></span><h3 data-i18n="process.m4">4) Freight & Customs</h3><p data-i18n="process.m4p">Route, carrier, docs, pre-clearance and fees mitigation.</p></div>
+      <div class="milestone left reveal"><span class="dot"></span><h3 data-i18n="process.m5">5) Delivery & Improvement</h3><p data-i18n="process.m5p">OTIF, lessons learned and forecast/stock adjustments.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="container">
+    <h2 class="section-title" data-i18n="industries.title">Industries We Serve</h2>
+    <p class="lead" data-i18n="industries.lead">Playbooks adapted to regulated and fast-moving categories.</p>
+    <div class="grid grid-4">
+      <div class="card reveal"><h3 data-i18n="i1">Medical & Rehab Devices</h3><p data-i18n="i1p">Documentation, UDI and careful packaging.</p></div>
+      <div class="card reveal"><h3 data-i18n="i2">Consumer Electronics</h3><p data-i18n="i2p">Battery transport rules and rapid refresh cycles.</p></div>
+      <div class="card reveal"><h3 data-i18n="i3">Food & Ingredients</h3><p data-i18n="i3p">Sanitary permits, cold-chain and bilingual labeling.</p></div>
+      <div class="card reveal"><h3 data-i18n="i4">Industrial Hardware</h3><p data-i18n="i4p">Casting, machining, PPAP and traceability.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title" data-i18n="gallery.title">Operations Gallery</h2>
+    <p class="lead" data-i18n="gallery.lead">Snapshots from factory floors, ports and warehouses.</p>
+    <div class="gallery reveal">
+      <a href="#"><img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1400&auto=format&fit=crop" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1601897690942-bcacbad33e55?q=80&w=1176&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1707120507473-c4277b3134cf?q=80&w=1228&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1591768793355-74d04bb6608f?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1547895749-888a559fc2a7?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="container">
+    <h2 class="section-title" data-i18n="cases.title">Case Studies</h2>
+    <p class="lead" data-i18n="cases.lead">Open each accordion for impact metrics and approach.</p>
+    <details class="reveal"><summary data-i18n="c1">Wheelchair components — lead time down 63%</summary>
+      <div>
+        <table class="table">
+          <tr><th data-i18n="m">Metric</th><th data-i18n="b">Before</th><th data-i18n="a">After</th></tr>
+          <tr><td data-i18n="lt">Avg. Lead Time</td><td>82 days</td><td>30 days</td></tr>
+          <tr><td data-i18n="def">Defect Rate</td><td>4.8%</td><td>1.1%</td></tr>
+          <tr><td data-i18n="landed">Landed Cost</td><td>—</td><td>-11.2%</td></tr>
+        </table>
+      </div>
+    </details>
+    <details class="reveal"><summary data-i18n="c2">Food ingredients — zero holds on first import</summary><p data-i18n="c2p">Sanitary permits, translated labels, pre-clearance and cold-chain milestones; clearance in under 24h.</p></details>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2 class="section-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+    <p class="lead" data-i18n="faq.lead">Open each item for details.</p>
+    <details class="reveal"><summary data-i18n="q1">Which Incoterm should I choose?</summary><p data-i18n="a1">We’ll model trade-offs. New importers often start with CIF/CIP, then move to FOB for better rate control.</p></details>
+    <details class="reveal"><summary data-i18n="q2">How do you qualify suppliers?</summary><p data-i18n="a2">Desktop due-diligence, audits, sample inspection and trial orders evaluating capacity, QA and finances.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title" data-i18n="contact.title">Get in touch</h2>
+    <p class="lead" data-i18n="contact.lead">Tell us about your product, route and timelines. We’ll reply within one business day.</p>
+
+    <!-- ✅ Email actualizado -->
+    <form action="https://formsubmit.co/e490e36921e2c735a1021d6c229a42d9" method="POST">
+      <input type="hidden" name="_subject" value="New inquiry — Trading ProTips" />
+      <input type="hidden" name="_captcha" value="false" />
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.9rem">
+        <input id="name" name="name" placeholder="Your name" required data-i18n-placeholder="ph.name" />
+        <input id="company" name="company" placeholder="Company" data-i18n-placeholder="ph.company" />
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:.9rem">
+        <input id="email" type="email" name="email" placeholder="Email" required data-i18n-placeholder="ph.email" />
+        <input id="phone" name="phone" placeholder="Phone / WhatsApp" data-i18n-placeholder="ph.phone" />
+      </div>
+      <select name="service">
+        <option value="" selected disabled data-i18n="ph.need">What do you need?</option>
+        <option>Supplier sourcing</option><option>Import management</option><option>Customs/Brokerage</option><option>Logistics</option><option>Compliance</option><option>Other</option>
+      </select>
+      <textarea id="message" name="message" rows="6" placeholder="Project, origin/destination, target ETA..." required data-i18n-placeholder="ph.msg"></textarea>
+      <button type="submit" class="btn" data-i18n="contact.send">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.5rem">
+          <img src="protips-logo.png" alt="logo" /><b>Trading ProTips</b>
+        </div>
+        <p data-i18n="foot.mission">We make global trade predictable through process, data and reliable partners.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.quick">Quick Links</h4>
+        <p><a href="#services" data-i18n="foot.l1">Services</a></p>
+        <p><a href="#cases" data-i18n="foot.l2">Case studies</a></p>
+        <p><a href="#faq" data-i18n="foot.l3">FAQ</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.contact">Contact</h4>
+        <!-- ✅ Dirección y mail actualizados -->
+        <p>2721 Ocean Blvd, apt 303 – Hollywood, FL 33019</p>
+        <p><a href="mailto:tradingprotips.contact@gmail.com">tradingprotips.contact@gmail.com</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.legal">Legal</h4>
+        <p data-i18n="foot.d1">All international shipments are subject to applicable regulations.</p>
+        <p>© 2025 Trading ProTips</p>
+      </div>
+    </div>
+    <div class="copy">© 2025 Trading ProTips</div>
+  </div>
+</footer>
+
+<!-- Modal for “Learn more” -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modal-title">Service</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body">...</div>
+  </div>
+</div>
+
+<script>
+  
+/* ===== Scroll reveal ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== Clickable service cards - expand + modal ===== */
+document.querySelectorAll('.card.service').forEach(card=>{
+  card.addEventListener('click',e=>{
+    // expand section inside the card
+    card.classList.toggle('open');
+    // open modal with more details on second click (or chip click)
+    if(e.target.classList.contains('chip')) openModal(card);
+  });
+});
+function openModal(card){
+  const title=card.querySelector('h3').textContent;
+  const more=card.querySelector('.more').innerHTML;
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').innerHTML=more;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+
+/* ===== i18n ===== */
+const T={
+  es:{
+    "nav.about":"Nosotros","nav.services":"Servicios","nav.process":"Proceso","nav.industries":"Industrias","nav.cases":"Casos","nav.faq":"Preguntas","nav.contact":"Contacto","nav.cta":"Escríbenos",
+    "hero.kicker":"SOCIO INTEGRAL DE COMERCIO EXTERIOR",
+    "hero.title":"De la orden de compra a la entrega final — sin sorpresas.",
+    "hero.text":"Orquestamos importaciones, exportaciones, aduana, compliance y logística para que te concentres en vender.",
+    "hero.btn1":"Explorar servicios","hero.btn2":"Resultados de clientes",
+
+    "about.title":"Por qué Trading ProTips","about.lead":"El comercio internacional debe ser predecible: pasos claros, precio transparente y comunicación proactiva.",
+    "about.b1":"COMPLIANCE","about.h1":"Cumplimiento desde el diseño","about.p1":"Clasificación, certificados, etiquetado y listas de sanciones integrados al flujo.",
+    "about.b2":"RED","about.h2":"Proveedores validados","about.p2":"Fábricas auditadas, muestras, inspecciones y seguimiento de producción.",
+    "about.b3":"DATOS","about.h3":"Costos y ETAs visibles","about.p3":"Modelos de costo puesto y ETAs en vivo para planificar con confianza.",
+    "about.b4":"SERVICIO","about.h4":"Un equipo, muchas zonas horarias","about.p4":"Coordinadores en origen y destino, un único contacto y tablero compartido.",
+
+    "services.title":"Servicios","services.lead":"Empezá con abastecimiento o traé tu proveedor; nos encargamos de aduana y flete.",
+    "services.learn":"Info",
+    "services.sourcing":"Búsqueda y Calificación de Proveedores","services.sourcingp":"Short-list, RFQ, auditorías y negociación para socios confiables.","services.s1":"Auditorías y capacidad","services.s2":"Plan de muestras y gates de calidad","services.s3":"Alineación de NDA/MSA",
+    "services.imports":"Gestión de Importaciones","services.importsp":"POs, seguimiento, inspecciones y bookings.","services.i1":"Supervisión de empaque","services.i2":"Alertas y ASN","services.i3":"Coordinación con 3PL",
+    "services.customs":"Aduana & Despacho","services.customsp":"Clasificación, valoración, regímenes y trato con la aduana.","services.c1":"Criterios anticipados","services.c2":"Certificados y permisos","services.c3":"Simulación de aranceles e impuestos",
+    "services.logistics":"Logística Marítima/Aérea/Courier","services.logisticsp":"FCL/LCL, aéreo, última milla y courier.","services.l1":"Trade-offs tiempo/costo","services.l2":"Mitigación de demoras y detenciones","services.l3":"Selección de carrier",
+    "services.sales":"Compra-Venta Internacional","services.salesp":"Pagos seguros, FX/impuestos y reclamos.","services.b1":"Cartas de crédito / Escrow","services.b2":"Contra documentos","services.b3":"Reclamos y notas de crédito",
+    "services.compliance":"Trade Compliance & Certificaciones","services.compliancep":"Seguridad de producto, etiquetado, permisos y screening.","services.t1":"Ensayos y etiquetas","services.t2":"Control de uso dual","services.t3":"Documentación ESG",
+    "services.consulting":"Costeo & Market Entry","services.consultingp":"Calculadoras de costo, dimensionamiento y estrategia de canal.","services.m1":"Diseño de precios","services.m2":"Roadmap go-to-market","services.m3":"Modelos de rentabilidad",
+    "services.training":"Capacitaciones In-house","services.trainingp":"Incoterms, empaque, costeo y reclamos.","services.tr1":"Workshops","services.tr2":"Certificaciones internas","services.tr3":"Plantillas de SOP",
+
+    "process.title":"Cómo Trabajamos","process.lead":"Hitos con responsables, SLAs y criterios de salida.",
+    "process.m1":"1) Descubrimiento y Viabilidad","process.m1p":"Alcance, normativa y elección de Incoterm.",
+    "process.m2":"2) Sourcing y Calificación","process.m2p":"Short-list, muestras, ensayos, negociación y contrato.",
+    "process.m3":"3) Pedido y Seguimiento","process.m3p":"POs, gates, inspecciones y empaque conforme.",
+    "process.m4":"4) Flete y Aduana","process.m4p":"Ruta, carrier, documentación y pre-clearance.",
+    "process.m5":"5) Entrega y Mejora","process.m5p":"OTIF, lecciones y ajustes de pronóstico/stock.",
+
+    "industries.title":"Industrias que Atendemos","industries.lead":"Playbooks adaptados a categorías reguladas y de rotación rápida.",
+    "i1":"Dispositivos Médicos y Rehabilitación","i1p":"Documentación, UDI y empaque cuidadoso.",
+    "i2":"Electrónica de Consumo","i2p":"Transporte de baterías y ciclos de renovación rápidos.",
+    "i3":"Alimentos e Ingredientes","i3p":"Permisos sanitarios, cadena de frío y rotulado bilingüe.",
+    "i4":"Ferretería Industrial","i4p":"Fundición, mecanizado, PPAP y trazabilidad.",
+
+    "gallery.title":"Galería Operativa","gallery.lead":"Instantáneas de fábricas, puertos y depósitos.",
+
+    "cases.title":"Casos de Éxito","cases.lead":"Abrí cada acordeón para ver métricas.","c1":"Componentes de sillas — lead time -63%","c2":"Ingredientes — primera importación sin detenciones","c2p":"Permisos sanitarios, etiquetas traducidas, pre-clearance y cadena de frío; liberación en menos de 24 h.",
+    "m":"Métrica","b":"Antes","a":"Después","lt":"Lead time prom.","def":"Tasa de defectos","landed":"Costo puesto",
+
+    "faq.title":"Preguntas Frecuentes","faq.lead":"Abrí cada item para ver detalles.","q1":"¿Qué Incoterm me conviene?","a1":"Modelamos trade-offs. Muchos comienzan con CIF/CIP y luego pasan a FOB.","q2":"¿Cómo califican proveedores?","a2":"Debida diligencia, auditorías, muestras y órdenes de prueba.",
+
+    "contact.title":"Hablemos","contact.lead":"Contanos producto, ruta y tiempos. Respondemos en 1 día hábil.","contact.send":"Enviar mensaje",
+    "ph.name":"Tu nombre","ph.company":"Empresa","ph.email":"Correo","ph.phone":"Teléfono / WhatsApp","ph.need":"¿Qué necesitás?","ph.msg":"Proyecto, origen/destino, ETA objetivo...",
+
+    "foot.mission":"Hacemos que el comercio global sea predecible con procesos, datos y socios confiables.",
+    "foot.quick":"Accesos rápidos","foot.l1":"Servicios","foot.l2":"Casos","foot.l3":"Preguntas","foot.contact":"Contacto","foot.legal":"Legal","foot.d1":"Todos los envíos están sujetos a la normativa vigente."
+  },
+  en:{}
+};
+const $all=(sel)=>Array.from(document.querySelectorAll(sel));
+
+function captureDefaultEnglish(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if (!T.en[key]) T.en[key] = (el.textContent || '').trim();
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (!T.en[key]) T.en[key] = el.getAttribute('placeholder') || '';
+  });
+}
+
+function applyI18n(lang){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    const dict = T[lang] || {};
+    if (dict[key] != null) {
+      el.textContent = dict[key];
+    } else if (lang === 'en' && T.en[key] != null) {
+      el.textContent = T.en[key];
+    }
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-placeholder');
+    const dict = T[lang] || {};
+    if (dict[key] != null) {
+      el.setAttribute('placeholder', dict[key]);
+    } else if (lang === 'en' && T.en[key] != null) {
+      el.setAttribute('placeholder', T.en[key]);
+    }
+  });
+}
+captureDefaultEnglish();
+const langSelect=document.getElementById('lang');
+langSelect.addEventListener('change',e=>applyI18n(e.target.value));
+// set initial by browser language
+(function(){
+  const pref=navigator.language?.startsWith('es')?'es':'en';
+  langSelect.value=pref; applyI18n(pref);
+})();
+
+/* Accessibility: keyboard toggle on service chip */
+$all('.card.service .chip').forEach(chip=>{
+  chip.addEventListener('keydown',e=>{if(e.key==='Enter'){openModal(chip.closest('.card.service'))}});
+});
+</script>
+</body>
+</html>
